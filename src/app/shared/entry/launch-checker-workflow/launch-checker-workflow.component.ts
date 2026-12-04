@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -24,14 +24,14 @@ import { SnackbarDirective } from '../../snackbar.directive';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-launch-checker-workflow',
   templateUrl: './launch-checker-workflow.component.html',
   styleUrls: ['./launch-checker-workflow.component.scss'],
-  standalone: true,
-  imports: [NgIf, MatCardModule, MatTooltipModule, MatButtonModule, SnackbarDirective, ClipboardModule, MatIconModule, AsyncPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatCardModule, MatTooltipModule, MatButtonModule, SnackbarDirective, ClipboardModule, MatIconModule, AsyncPipe],
 })
 export class LaunchCheckerWorkflowComponent {
   @Input() command: string;

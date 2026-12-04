@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 
 import { Files } from '../../shared/files';
 import { GA4GHFilesService } from '../../shared/ga4gh-files/ga4gh-files.service';
@@ -21,7 +21,7 @@ import { SourceFile } from '../../shared/openapi';
 import { Tag } from '../../shared/openapi/model/tag';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf } from '@angular/common';
+
 import { ParamfilesComponent } from '../paramfiles/paramfiles.component';
 import { DescriptorsComponent } from '../descriptors/descriptors.component';
 import { DockerfileComponent } from '../dockerfile/dockerfile.component';
@@ -30,8 +30,8 @@ import { MatTabsModule } from '@angular/material/tabs';
 @Component({
   selector: 'app-files-container',
   templateUrl: './files.component.html',
-  standalone: true,
-  imports: [MatTabsModule, DockerfileComponent, DescriptorsComponent, ParamfilesComponent, NgIf, MatCardModule, MatIconModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatTabsModule, DockerfileComponent, DescriptorsComponent, ParamfilesComponent, MatCardModule, MatIconModule],
 })
 export class FilesContainerComponent extends Files implements OnChanges {
   @Input() selectedVersion: Tag;

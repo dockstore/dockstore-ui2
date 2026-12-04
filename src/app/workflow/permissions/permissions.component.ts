@@ -1,6 +1,6 @@
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatChipInputEvent, MatChipsModule } from '@angular/material/chips';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -12,7 +12,7 @@ import { Permission, Workflow, WorkflowsService, WorkflowSubClass } from '../../
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { NgIf, NgFor } from '@angular/common';
+
 import RoleEnum = Permission.RoleEnum;
 import { FlexModule } from '@ngbracket/ngx-layout';
 
@@ -20,8 +20,8 @@ import { FlexModule } from '@ngbracket/ngx-layout';
   selector: 'app-permissions',
   templateUrl: './permissions.component.html',
   styleUrls: ['./permissions.component.scss'],
-  standalone: true,
-  imports: [NgIf, MatProgressBarModule, MatFormFieldModule, MatChipsModule, NgFor, MatIconModule, FlexModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatProgressBarModule, MatFormFieldModule, MatChipsModule, MatIconModule, FlexModule],
 })
 export class PermissionsComponent implements OnInit {
   public Role = RoleEnum;

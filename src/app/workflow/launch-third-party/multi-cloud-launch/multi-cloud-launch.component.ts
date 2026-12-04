@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatMenuTrigger, MatMenuModule } from '@angular/material/menu';
 import { AlertService } from '../../../shared/alert/state/alert.service';
 import { Base } from '../../../shared/base';
@@ -7,7 +7,7 @@ import { CloudInstance, Language, User, UsersService } from '../../../shared/ope
 import { FilterCloudInstancesPipe } from '../filterCloudInstances.pipe';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { NgFor } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
@@ -19,7 +19,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   selector: 'app-multi-cloud-launch',
   templateUrl: './multi-cloud-launch.component.html',
   styleUrls: ['./multi-cloud-launch.component.scss', '../launch-third-party.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatTooltipModule,
     MatButtonModule,
@@ -28,7 +28,6 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     FlexModule,
     MatRadioModule,
     FormsModule,
-    NgFor,
     MatFormFieldModule,
     MatInputModule,
     FilterCloudInstancesPipe,

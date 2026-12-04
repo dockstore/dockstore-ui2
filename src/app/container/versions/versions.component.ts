@@ -13,7 +13,17 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { AfterViewInit, Component, EventEmitter, Input, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { faCodeBranch, faTag } from '@fortawesome/free-solid-svg-icons';
@@ -37,19 +47,18 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { MatChipsModule } from '@angular/material/chips';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { MatIconModule } from '@angular/material/icon';
-import { NgIf, NgClass, DatePipe } from '@angular/common';
+import { NgClass, DatePipe } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-versions-container',
   templateUrl: './versions.component.html',
   styleUrls: ['./../../workflow/versions/versions.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatTableModule,
     MatSortModule,
     MatTooltipModule,
-    NgIf,
     MatIconModule,
     FlexModule,
     MatChipsModule,

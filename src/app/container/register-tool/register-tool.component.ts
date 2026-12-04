@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { AfterViewChecked, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewChecked, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm, FormsModule } from '@angular/forms';
 import { SessionQuery } from 'app/shared/session/session.query';
 import { Observable, Subject } from 'rxjs';
@@ -39,7 +39,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatIconModule } from '@angular/material/icon';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { NgIf, NgFor, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { AlertComponent } from '../../shared/alert/alert.component';
 import { MatDialogModule } from '@angular/material/dialog';
 
@@ -61,17 +61,15 @@ enum OptionChoice {
   selector: 'app-register-tool',
   templateUrl: './register-tool.component.html',
   styleUrls: ['./register-tool.component.css'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogModule,
     AlertComponent,
-    NgIf,
     MatProgressBarModule,
     MatStepperModule,
     MatIconModule,
     MatRadioModule,
     FormsModule,
-    NgFor,
     MatButtonModule,
     RefreshWizardComponent,
     RegisterGithubAppComponent,

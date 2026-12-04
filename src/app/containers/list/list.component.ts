@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SessionQuery } from 'app/shared/session/session.query';
 import { WorkflowQuery } from 'app/shared/state/workflow.query';
 import { DateService } from '../../shared/date.service';
@@ -38,16 +38,15 @@ import { MatTableModule } from '@angular/material/table';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { NgIf, NgFor, AsyncPipe, UpperCasePipe } from '@angular/common';
+import { AsyncPipe, UpperCasePipe } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
   selector: 'app-list-containers',
   templateUrl: './list.component.html',
   styleUrls: ['../../shared/styles/entry-table.scss', './list.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    NgIf,
     MatProgressBarModule,
     MatFormFieldModule,
     MatInputModule,
@@ -58,7 +57,6 @@ import { MatChipsModule } from '@angular/material/chips';
     RouterLink,
     MatIconModule,
     MatTooltipModule,
-    NgFor,
     FontAwesomeModule,
     MatButtonModule,
     MatPaginatorModule,

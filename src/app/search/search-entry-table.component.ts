@@ -13,15 +13,16 @@
  *     See the License for the specific language governing permissions and
  *     limitations under the License.
  */
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatSort, MatSortModule, Sort } from '@angular/material/sort';
 import { combineLatest, Observable, Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { map, takeUntil } from 'rxjs/operators';
 import { Base } from '../shared/base';
 import { SearchQuery, SearchResult } from './state/search.query';
+import { AdvancedSearchQuery } from './advancedsearch/state/advanced-search.query';
 import { SearchService } from './state/search.service';
 import { EntryType, ExtendedGA4GHService, Workflow } from 'app/shared/openapi';
-import { AsyncPipe, DatePipe, DecimalPipe, KeyValuePipe, LowerCasePipe, NgFor, NgIf } from '@angular/common';
+import { AsyncPipe, DatePipe, DecimalPipe, KeyValuePipe, LowerCasePipe } from '@angular/common';
 import TopicSelectionEnum = Workflow.TopicSelectionEnum;
 import { RouterLink } from '@angular/router';
 import { AiBubbleComponent } from 'app/shared/ai-bubble/ai-bubble.component';
@@ -48,11 +49,16 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { FormFieldControlGroupDirective } from 'app/shared/form-field-control-group.directive';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { PreviewWarningComponent } from 'app/preview-warning/preview-warning.component';
 import { Dockstore } from 'app/shared/dockstore.model';
 import { ThumbnailTimeSeriesGraphComponent } from '../shared/graphs/thumbnail-time-series-graph.component';
+
+const SHOW_CATEGORIES_STORAGE_KEY = 'searchShowCategories';
+const SHOW_MATCHING_TEXT_STORAGE_KEY = 'searchShowMatchingText';
 
 export interface SortOption {
   label: string;
@@ -67,9 +73,8 @@ export interface SortOption {
   selector: 'app-search-entry-table',
   templateUrl: './search-entry-table.component.html',
   styleUrls: ['../shared/styles/entry-table.scss', './search-entry-table.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    NgIf,
     MatProgressBarModule,
     MatTableModule,
     MatSortModule,
@@ -79,7 +84,6 @@ export interface SortOption {
     ExtendedModule,
     MatIconModule,
     FontAwesomeModule,
-    NgFor,
     MatPaginatorModule,
     KeyValuePipe,
     DescriptorLanguagePipe,
@@ -93,6 +97,8 @@ export interface SortOption {
     MatFormFieldModule,
     MatOptionModule,
     MatSelectModule,
+    MatCheckboxModule,
+    FormFieldControlGroupDirective,
     EntryToDisplayNamePipe,
     RouterLinkPipe,
     MatDividerModule,
@@ -184,6 +190,10 @@ export class SearchEntryTableComponent extends Base implements OnInit {
   ];
 
   dataSource: MatTableDataSource<SearchResult>;
+  // Whether to show the categories and the matching text excerpts in each result
+  showCategories: boolean = this.loadSetting(SHOW_CATEGORIES_STORAGE_KEY);
+  showMatchingText: boolean = this.loadSetting(SHOW_MATCHING_TEXT_STORAGE_KEY);
+  hasSearchText$: Observable<boolean>;
   tagCloudData: Array<CloudData>;
   showTagCloudForEntryType: boolean;
   options: CloudOptions = {
@@ -209,9 +219,14 @@ export class SearchEntryTableComponent extends Base implements OnInit {
     private readonly searchQuery: SearchQuery,
     private readonly searchService: SearchService,
     private readonly queryBuilderService: QueryBuilderService,
-    private readonly extendedGA4GHService: ExtendedGA4GHService
+    private readonly extendedGA4GHService: ExtendedGA4GHService,
+    private readonly advancedSearchQuery: AdvancedSearchQuery
   ) {
     super();
+    // Matching text excerpts only exist when there's a basic or advanced search term
+    this.hasSearchText$ = combineLatest([this.searchQuery.searchText$, this.advancedSearchQuery.hasAdvancedSearchText$]).pipe(
+      map(([searchText, hasAdvancedSearchText]) => !!searchText || hasAdvancedSearchText)
+    );
   }
 
   ngOnInit(): void {
@@ -253,6 +268,31 @@ export class SearchEntryTableComponent extends Base implements OnInit {
     // Emit a sortChange event if the user triggered the change.
     if (this.sortChangeCount++ > 0) {
       this.sortChange.emit(sortValue);
+    }
+  }
+
+  setShowCategories(show: boolean) {
+    this.showCategories = show;
+    this.saveSetting(SHOW_CATEGORIES_STORAGE_KEY, show);
+  }
+
+  setShowMatchingText(show: boolean) {
+    this.showMatchingText = show;
+    this.saveSetting(SHOW_MATCHING_TEXT_STORAGE_KEY, show);
+  }
+
+  // Browser storage can be unavailable (private browsing, blocked site data), so these settings are best-effort and default to true.
+  private saveSetting(key: string, value: boolean) {
+    try {
+      localStorage.setItem(key, String(value));
+    } catch (e) {}
+  }
+
+  private loadSetting(key: string): boolean {
+    try {
+      return localStorage.getItem(key) !== 'false';
+    } catch (e) {
+      return true;
     }
   }
 

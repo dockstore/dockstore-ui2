@@ -1,14 +1,14 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { MarkdownWrapperService } from '../shared/markdown-wrapper/markdown-wrapper.service';
-import { escape, selectBestFromMimeBundle } from './notebook-helpers';
+import { escapeHtml } from '../shared/helpers';
+import { selectBestFromMimeBundle } from './notebook-helpers';
 import { MimeBundle, Output, OutputMetadata } from './notebook-types';
-import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-notebook-mime-bundle-output',
   templateUrl: './notebook-mime-bundle-output.component.html',
-  standalone: true,
-  imports: [NgIf],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class NotebookMimeBundleOutputComponent implements OnChanges {
   @Input() output: Output;
@@ -40,14 +40,14 @@ export class NotebookMimeBundleOutputComponent implements OnChanges {
       return this.markdownWrapperService.customSanitize(data);
     }
     if (mimeType?.startsWith('text/')) {
-      return `<pre>${escape(data)}</pre>`;
+      return `<pre>${escapeHtml(data)}</pre>`;
     }
     return undefined;
   }
 
   createAttribute(name: string, value: string | number): string {
     if (value !== undefined && value !== null) {
-      return ` ${name}="${escape(String(value))}"`;
+      return ` ${name}="${escapeHtml(String(value))}"`;
     } else {
       return '';
     }

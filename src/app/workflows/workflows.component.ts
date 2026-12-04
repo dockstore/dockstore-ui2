@@ -14,7 +14,7 @@
  *    limitations under the License.
  */
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { SessionQuery } from 'app/shared/session/session.query';
 import { SessionService } from 'app/shared/session/session.service';
@@ -24,15 +24,15 @@ import { EntryTypeMetadata } from 'app/shared/openapi';
 import { UrlResolverService } from '../shared/url-resolver.service';
 import { ExtendedModule } from '@ngbracket/ngx-layout/extended';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
-import { NgIf, AsyncPipe, TitleCasePipe } from '@angular/common';
+import { AsyncPipe, TitleCasePipe } from '@angular/common';
 import { HeaderComponent } from '../header/header.component';
 import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
   selector: 'app-workflows',
   templateUrl: './workflows.component.html',
-  standalone: true,
-  imports: [HeaderComponent, NgIf, FlexModule, RouterLink, ExtendedModule, RouterOutlet, AsyncPipe, TitleCasePipe, MatChipsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [HeaderComponent, FlexModule, RouterLink, ExtendedModule, RouterOutlet, AsyncPipe, TitleCasePipe, MatChipsModule],
 })
 export class WorkflowsComponent {
   public entryName: string;

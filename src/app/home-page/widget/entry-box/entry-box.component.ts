@@ -14,7 +14,7 @@
  *    limitations under the License.
  */
 
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { EntryType } from 'app/shared/enum/entry-type';
 import { EntryUpdateTime, UsersService, EntryType as NewEntryType } from 'app/shared/openapi';
 import { debounceTime, finalize, takeUntil } from 'rxjs/operators';
@@ -35,7 +35,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
-import { NgIf, NgFor, TitleCasePipe, DatePipe } from '@angular/common';
+import { TitleCasePipe, DatePipe } from '@angular/common';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
@@ -44,11 +44,10 @@ import { MatChipsModule } from '@angular/material/chips';
   selector: 'app-entry-box',
   templateUrl: './entry-box.component.html',
   styleUrls: ['../../../shared/styles/dashboard-boxes.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatCardModule,
     FlexModule,
-    NgIf,
     MatButtonModule,
     MatTooltipModule,
     MatDividerModule,
@@ -57,7 +56,6 @@ import { MatChipsModule } from '@angular/material/chips';
     FormsModule,
     MatAutocompleteModule,
     MatIconModule,
-    NgFor,
     MatOptionModule,
     RouterLink,
     TitleCasePipe,

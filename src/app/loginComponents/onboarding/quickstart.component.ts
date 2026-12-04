@@ -13,18 +13,18 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Dockstore } from '../../shared/dockstore.model';
 import { DownloadCLIClientComponent } from './downloadcliclient/downloadcliclient.component';
-import { NgIf } from '@angular/common';
+
 import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from '../../header/header.component';
 
 @Component({
   selector: 'app-onboarding',
   templateUrl: './quickstart.component.html',
-  standalone: true,
-  imports: [HeaderComponent, MatIconModule, NgIf, DownloadCLIClientComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [HeaderComponent, MatIconModule, DownloadCLIClientComponent],
 })
 export class QuickStartComponent implements OnInit {
   public curStep = 1;

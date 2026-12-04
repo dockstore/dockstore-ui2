@@ -1,5 +1,5 @@
 import { HttpUrlEncodingCodec } from '@angular/common/http';
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DescriptorLanguageService } from 'app/shared/entry/descriptor-language.service';
 import { combineLatest, Observable, Subscription } from 'rxjs';
@@ -21,7 +21,7 @@ import { MultiCloudLaunchComponent } from './multi-cloud-launch/multi-cloud-laun
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 
 /* eslint-disable max-len */
 /**
@@ -100,9 +100,8 @@ import { NgIf, AsyncPipe } from '@angular/common';
   templateUrl: './launch-third-party.component.html',
   styleUrls: ['./launch-third-party.component.scss'],
   providers: [DescriptorsService, DescriptorsQuery, DescriptorsStore],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    NgIf,
     MatCardModule,
     MatDividerModule,
     FlexModule,

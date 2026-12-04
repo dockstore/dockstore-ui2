@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { faGithub, faGoogle } from '@fortawesome/free-brands-svg-icons';
 import { HomePageService } from 'app/home-page/home-page.service';
@@ -33,7 +33,7 @@ import { ExtendedModule } from '@ngbracket/ngx-layout/extended';
 import { MatTabsModule } from '@angular/material/tabs';
 import { CategoryButtonComponent } from '../../categories/button/category-button.component';
 import { MatChipsModule } from '@angular/material/chips';
-import { NgIf, NgFor, AsyncPipe, SlicePipe } from '@angular/common';
+import { AsyncPipe, SlicePipe } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -50,6 +50,7 @@ import { FlexModule } from '@ngbracket/ngx-layout/flex';
  */
 @Component({
   template: '<iframe id="youtubeModal" width="560" height="315" src="https://www.youtube.com/embed/RYHUX9jGx24" frameborder="0"></iframe>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class YoutubeComponent {
@@ -60,7 +61,7 @@ export class YoutubeComponent {
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FlexModule,
     JsonLdComponent,
@@ -69,9 +70,7 @@ export class YoutubeComponent {
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
-    NgIf,
     MatChipsModule,
-    NgFor,
     CategoryButtonComponent,
     MatTabsModule,
     ExtendedModule,

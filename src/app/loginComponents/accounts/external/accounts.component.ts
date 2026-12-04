@@ -13,7 +13,7 @@
  *     See the License for the specific language governing permissions and
  *     limitations under the License.
  */
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
 import { Observable, Subject } from 'rxjs';
@@ -45,7 +45,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, NgFor, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
 
 export interface AccountInfo {
@@ -66,10 +66,9 @@ export interface AccountInfo {
   selector: 'app-accounts-external',
   templateUrl: './accounts.component.html',
   styleUrls: ['./accounts.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FlexModule,
-    NgIf,
     MatCardModule,
     MatBadgeModule,
     MatChipsModule,
@@ -81,7 +80,6 @@ export interface AccountInfo {
     SnackbarDirective,
     ClipboardModule,
     MatIconModule,
-    NgFor,
     AsyncPipe,
     GetTokenUsernamePipe,
   ],
@@ -92,7 +90,7 @@ export class AccountsExternalComponent implements OnInit, OnDestroy {
   public TokenSource = TokenSource;
   public username$: Observable<string>;
   Dockstore = Dockstore;
-  accountsInfo: Array<AccountInfo> = accountInfo;
+  accountsInfo: Array<AccountInfo> = accountInfo.filter((item) => item.name !== 'Bitbucket');
 
   public tokens: TokenUser[];
   private ngUnsubscribe: Subject<{}> = new Subject();

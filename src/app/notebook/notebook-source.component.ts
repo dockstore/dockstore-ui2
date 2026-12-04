@@ -1,14 +1,15 @@
-import { Component, Input, OnChanges } from '@angular/core';
-import { escape, join } from './notebook-helpers';
+import { Component, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { escapeHtml } from '../shared/helpers';
+import { join } from './notebook-helpers';
 import { Cell } from './notebook-types';
-import { NgIf } from '@angular/common';
+
 import './prism';
 
 @Component({
   selector: 'app-notebook-source',
   templateUrl: './notebook-source.component.html',
-  standalone: true,
-  imports: [NgIf],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class NotebookSourceComponent implements OnChanges {
   @Input() cell: Cell;
@@ -26,7 +27,7 @@ export class NotebookSourceComponent implements OnChanges {
     const Prism = (<any>window)?.Prism;
     const module = Prism?.languages[language];
     if (module === undefined || module === null) {
-      return escape(code);
+      return escapeHtml(code);
     }
     return Prism.highlight(code, module, language);
   }

@@ -14,13 +14,13 @@
  *    limitations under the License.
  */
 
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef, MatDialogModule, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { NgFor, NgIf } from '@angular/common';
+
 import { MatDividerModule } from '@angular/material/divider';
 import { AlertComponent } from 'app/shared/alert/alert.component';
 import { DockstoreTool, Entry, EntryType, EntryTypeMetadata, Workflow } from 'app/shared/openapi';
@@ -52,12 +52,11 @@ export interface TopicOption {
   selector: 'app-edit-topic-dialog',
   templateUrl: './edit-topic-dialog.component.html',
   styleUrls: ['./edit-topic-dialog.component.scss', '../../../styles/radio-button-cards.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogModule,
     AlertComponent,
     MatDividerModule,
-    NgIf,
     MatFormFieldModule,
     MatInputModule,
     FlexModule,
@@ -68,7 +67,6 @@ export interface TopicOption {
     MatRadioModule,
     MatIconModule,
     MatCardModule,
-    NgFor,
     ClipboardModule,
     SnackbarDirective,
     MatChipsModule,

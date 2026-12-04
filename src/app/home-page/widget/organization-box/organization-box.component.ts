@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { RequestsQuery } from 'app/loginComponents/state/requests.query';
 import { RequireAccountsModalComponent } from 'app/organizations/registerOrganization/requireAccountsModal/require-accounts-modal.component';
@@ -13,7 +13,7 @@ import { Router, RouterLink } from '@angular/router';
 import { RecentEventsComponent } from '../../recent-events/recent-events.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
-import { NgIf, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
@@ -24,14 +24,13 @@ import { MatChipsModule } from '@angular/material/chips';
   selector: 'app-organization-box',
   templateUrl: './organization-box.component.html',
   styleUrls: ['./organization-box.component.scss', '../../../shared/styles/dashboard-boxes.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatCardModule,
     FlexModule,
     MatIconModule,
     RouterLink,
     MatTooltipModule,
-    NgIf,
     MatButtonModule,
     MatDividerModule,
     RecentEventsComponent,

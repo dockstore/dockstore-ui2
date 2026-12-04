@@ -1,5 +1,5 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { AfterViewInit, Component, ElementRef, Inject, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Inject, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
@@ -23,7 +23,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, AsyncPipe, TitleCasePipe, DatePipe } from '@angular/common';
+import { AsyncPipe, TitleCasePipe, DatePipe } from '@angular/common';
 import { LoadingComponent } from '../../../shared/loading/loading.component';
 import { Dockstore } from 'app/shared/dockstore.model';
 
@@ -45,11 +45,10 @@ import { Dockstore } from 'app/shared/dockstore.model';
       transition('expanded <=> void', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
     ]),
   ],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogModule,
     LoadingComponent,
-    NgIf,
     MatCardModule,
     MatIconModule,
     RouterLink,
@@ -57,15 +56,11 @@ import { Dockstore } from 'app/shared/dockstore.model';
     MatInputModule,
     MatTableModule,
     MatSortModule,
-    NgFor,
-    NgSwitch,
-    NgSwitchCase,
     FlexModule,
     MatButtonModule,
     SnackbarDirective,
     MatTooltipModule,
     ClipboardModule,
-    NgSwitchDefault,
     MatPaginatorModule,
     AsyncPipe,
     TitleCasePipe,

@@ -14,7 +14,7 @@
  *    limitations under the License.
  */
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ViewService } from 'app/container/view/view.service';
 import { AlertQuery } from 'app/shared/alert/state/alert.query';
@@ -35,14 +35,14 @@ import { VersionModalComponent } from '../version-modal/version-modal.component'
 import { VersionModalService } from '../version-modal/version-modal.service';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
-import { NgIf, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-view-container',
   templateUrl: './view.component.html',
   styleUrls: ['./view.component.css'],
-  standalone: true,
-  imports: [NgIf, MatButtonModule, MatMenuModule, AsyncPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatButtonModule, MatMenuModule, AsyncPipe],
 })
 // This is actually the actions dropdown for tags
 export class ViewContainerComponent extends View<Tag> implements OnInit {

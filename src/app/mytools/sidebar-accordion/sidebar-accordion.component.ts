@@ -1,9 +1,9 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { DockstoreTool } from 'app/shared/openapi';
 import { Observable } from 'rxjs';
 import { ToolQuery } from '../../shared/tool/tool.query';
 import { OrgToolObject } from '../my-tool/my-tool.component';
-import { KeyValue, NgFor, NgIf, NgTemplateOutlet, NgClass, AsyncPipe, KeyValuePipe } from '@angular/common';
+import { KeyValue, NgTemplateOutlet, NgClass, AsyncPipe, KeyValuePipe } from '@angular/common';
 import { MetadataService } from '../../shared/openapi/api/metadata.service';
 import { WorkflowQuery } from 'app/shared/state/workflow.query';
 import { SelectTabPipe } from '../../shared/entry/select-tab.pipe';
@@ -24,10 +24,8 @@ interface GroupEntriesByRegistry {
   selector: 'app-sidebar-accordion',
   templateUrl: './sidebar-accordion.component.html',
   styleUrls: ['./sidebar-accordion.component.scss', '../../shared/styles/my-entry-sidebar.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    NgFor,
-    NgIf,
     MatExpansionModule,
     MatTabsModule,
     NgTemplateOutlet,

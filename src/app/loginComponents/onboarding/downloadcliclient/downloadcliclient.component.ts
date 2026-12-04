@@ -1,5 +1,5 @@
 /* eslint-disable max-len */
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AuthService } from '../../../ng2-ui-auth/public_api';
 import { Dockstore } from '../../../shared/dockstore.model';
 import { MetadataService, TRSService } from '../../../shared/openapi';
@@ -13,7 +13,7 @@ import { ExtendedModule } from '@ngbracket/ngx-layout/extended';
 import { SnackbarDirective } from '../../../shared/snackbar.directive';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { NgIf, NgClass } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MarkdownModule } from 'ngx-markdown';
 
@@ -21,18 +21,8 @@ import { MarkdownModule } from 'ngx-markdown';
   selector: 'app-downloadcliclient',
   templateUrl: './downloadcliclient.component.html',
   styleUrls: ['./downloadcliclient.component.scss'],
-  standalone: true,
-  imports: [
-    MarkdownModule,
-    MatTabsModule,
-    NgIf,
-    MatButtonModule,
-    MatIconModule,
-    SnackbarDirective,
-    NgClass,
-    ExtendedModule,
-    ClipboardModule,
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MarkdownModule, MatTabsModule, MatButtonModule, MatIconModule, SnackbarDirective, NgClass, ExtendedModule, ClipboardModule],
 })
 export class DownloadCLIClientComponent extends Base implements OnInit {
   public downloadCli = 'dummy-start-value';

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { WorkflowQuery } from '../state/workflow.query';
@@ -20,7 +20,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, NgFor, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 
 export type FileCategory = 'descriptor' | 'dockerfile' | 'testParam';
 
@@ -28,11 +28,9 @@ export type FileCategory = 'descriptor' | 'dockerfile' | 'testParam';
   selector: 'app-code-editor-list',
   templateUrl: './code-editor-list.component.html',
   styleUrls: ['./code-editor-list.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    NgIf,
     MatCardModule,
-    NgFor,
     MatToolbarModule,
     FormsModule,
     MatFormFieldModule,

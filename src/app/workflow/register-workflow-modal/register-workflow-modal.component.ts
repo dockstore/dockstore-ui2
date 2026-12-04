@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { AfterViewChecked, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewChecked, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm, FormsModule } from '@angular/forms';
 import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatRadioChange, MatRadioModule } from '@angular/material/radio';
@@ -45,7 +45,7 @@ import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { EntryWizardComponent } from '../../shared/entry-wizard/entry-wizard.component';
 import { RegisterGithubAppComponent } from '../../shared/register-github-app/register-github-app.component';
 import { MatButtonModule } from '@angular/material/button';
-import { NgFor, NgIf, AsyncPipe, NgTemplateOutlet } from '@angular/common';
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatStepperModule } from '@angular/material/stepper';
 import { AlertComponent } from '../../shared/alert/alert.component';
@@ -61,7 +61,7 @@ export interface HostedWorkflowObject {
   selector: 'app-register-workflow-modal',
   templateUrl: './register-workflow-modal.component.html',
   styleUrls: ['./register-workflow-modal.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogModule,
     AlertComponent,
@@ -69,8 +69,6 @@ export interface HostedWorkflowObject {
     MatIconModule,
     MatRadioModule,
     FormsModule,
-    NgFor,
-    NgIf,
     MatButtonModule,
     RegisterGithubAppComponent,
     EntryWizardComponent,
@@ -112,12 +110,12 @@ export class RegisterWorkflowModalComponent implements OnInit, AfterViewChecked,
   private baseOptions = [
     {
       label: 'Quickly register remote workflows',
-      extendedLabel: 'Toggle repositories from GitHub, Bitbucket, and GitLab to quickly create workflows on Dockstore.',
+      extendedLabel: 'Toggle repositories from GitHub and GitLab to quickly create workflows on Dockstore.',
       value: 1,
     },
     {
       label: 'Register custom remote workflows',
-      extendedLabel: 'Manually add individual workflows at custom file paths from repositories on GitHub, Bitbucket, and GitLab.',
+      extendedLabel: 'Manually add individual workflows at custom file paths from repositories on GitHub and GitLab.',
       value: 2,
     },
     {
@@ -154,7 +152,7 @@ export class RegisterWorkflowModalComponent implements OnInit, AfterViewChecked,
   ) {}
 
   friendlyRepositoryKeys(): Array<string> {
-    return this.registerWorkflowModalService.friendlyRepositoryKeys().filter((key) => key !== 'Dockstore');
+    return this.registerWorkflowModalService.friendlyRepositoryKeys().filter((key) => key !== 'Dockstore' && key !== 'BitBucket');
   }
 
   clearWorkflowRegisterError(): void {

@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TokenSource } from 'app/shared/enum/token-source.enum';
 import { SessionQuery } from 'app/shared/session/session.query';
 import { Observable } from 'rxjs';
@@ -16,7 +16,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, NgFor, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { LoadingComponent } from '../../shared/loading/loading.component';
 
 @Component({
@@ -24,15 +24,13 @@ import { LoadingComponent } from '../../shared/loading/loading.component';
   templateUrl: './refresh-wizard.component.html',
   styleUrls: ['./refresh-wizard.component.scss'],
   providers: [RefreshWizardQuery, RefreshWizardStore, RefreshWizardService],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     LoadingComponent,
-    NgIf,
     MatCardModule,
     MatIconModule,
     MatFormFieldModule,
     MatSelectModule,
-    NgFor,
     MatOptionModule,
     MatButtonModule,
     MatTooltipModule,

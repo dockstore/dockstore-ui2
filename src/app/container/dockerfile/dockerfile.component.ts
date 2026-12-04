@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { finalize, first } from 'rxjs/operators';
 
@@ -28,23 +28,13 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-dockerfile',
   templateUrl: './dockerfile.component.html',
   styleUrls: ['./dockerfile.component.scss'],
-  standalone: true,
-  imports: [
-    NgIf,
-    MatCardModule,
-    MatIconModule,
-    MatProgressBarModule,
-    MatToolbarModule,
-    MatButtonModule,
-    ClipboardModule,
-    CodeEditorComponent,
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatCardModule, MatIconModule, MatProgressBarModule, MatToolbarModule, MatButtonModule, ClipboardModule, CodeEditorComponent],
 })
 export class DockerfileComponent {
   @Input() id: number;

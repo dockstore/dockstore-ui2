@@ -14,8 +14,8 @@
  *    limitations under the License.
  */
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
-import { Location, NgIf, NgFor, NgClass, NgSwitch, NgSwitchCase, AsyncPipe, DatePipe } from '@angular/common';
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { Location, NgClass, AsyncPipe, DatePipe } from '@angular/common';
+import { AfterViewInit, Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatChipInputEvent, MatChipsModule } from '@angular/material/chips';
 import { MatDialog } from '@angular/material/dialog';
 import { Title } from '@angular/platform-browser';
@@ -84,11 +84,8 @@ import { WorkflowComponent } from '../workflow/workflow.component';
   selector: 'app-container',
   templateUrl: './container.component.html',
   styleUrls: ['../shared/styles/workflow-container.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    NgIf,
-    NgSwitch,
-    NgSwitchCase,
     WorkflowComponent,
     MatCardModule,
     MatIconModule,
@@ -100,7 +97,6 @@ import { WorkflowComponent } from '../workflow/workflow.component';
     MatTooltipModule,
     MatFormFieldModule,
     MatSelectModule,
-    NgFor,
     MatOptionModule,
     StarringComponent,
     MatButtonModule,

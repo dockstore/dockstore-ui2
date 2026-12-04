@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AvailableLogsComponent } from '../../available-logs/available-logs.component';
 import { bootstrap4largeModalSize } from '../../constants';
@@ -8,14 +8,13 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-verified-by',
   templateUrl: './verified-by.component.html',
   styleUrls: ['./verified-by.component.scss'],
-  standalone: true,
-  imports: [NgIf, MatCardModule, FlexModule, MatButtonModule, MatDividerModule, NgFor, MatDialogModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatCardModule, FlexModule, MatButtonModule, MatDividerModule, MatDialogModule],
 })
 export class VerifiedByComponent implements OnChanges {
   @Input() version: WorkflowVersion | Tag;

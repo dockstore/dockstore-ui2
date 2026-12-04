@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 import { UsersService } from '../../../shared/openapi';
@@ -8,14 +8,14 @@ import { DeleteAccountDialogComponent } from './delete-account-dialog/delete-acc
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-controls',
   templateUrl: './controls.component.html',
   styleUrls: ['./controls.component.scss'],
-  standalone: true,
-  imports: [NgIf, MatCardModule, MatIconModule, MatButtonModule, AsyncPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatCardModule, MatIconModule, MatButtonModule, AsyncPipe],
 })
 export class ControlsComponent implements OnInit {
   public canChangeUsername$: Observable<boolean>;

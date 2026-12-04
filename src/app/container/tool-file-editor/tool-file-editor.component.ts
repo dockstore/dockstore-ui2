@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { AlertService } from '../../shared/alert/state/alert.service';
 import { FileEditing } from '../../shared/file-editing';
 import { ContainertagsService, SourceFile, DockstoreTool, ToolDescriptor, EntryType } from '../../shared/openapi';
@@ -21,7 +21,7 @@ import { ContainerService } from './../../shared/container.service';
 import { HostedService } from './../../shared/openapi/api/hosted.service';
 import { Tag } from './../../shared/openapi/model/tag';
 import { MatButtonModule } from '@angular/material/button';
-import { NgIf } from '@angular/common';
+
 import { MatOptionModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -32,8 +32,8 @@ import { MatTabsModule } from '@angular/material/tabs';
   selector: 'app-tool-file-editor',
   templateUrl: './tool-file-editor.component.html',
   styleUrls: ['./tool-file-editor.component.scss'],
-  standalone: true,
-  imports: [MatTabsModule, CodeEditorListComponent, MatFormFieldModule, MatSelectModule, MatOptionModule, NgIf, MatButtonModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatTabsModule, CodeEditorListComponent, MatFormFieldModule, MatSelectModule, MatOptionModule, MatButtonModule],
 })
 export class ToolFileEditorComponent extends FileEditing {
   public EntryType = EntryType;

@@ -14,7 +14,7 @@
  *    limitations under the License.
  */
 
-import { Component, Input, OnChanges, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ExtendedWorkflow } from '../../../shared/models/ExtendedWorkflow';
@@ -24,15 +24,14 @@ import { CwlViewerDescriptor, CwlViewerService } from './cwl-viewer.service';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-cwl-viewer',
   templateUrl: './cwl-viewer.html',
   providers: [CwlViewerService],
   styleUrls: ['./cwl-viewer.scss'],
-  standalone: true,
-  imports: [NgIf, MatCardModule, MatIconModule, MatProgressBarModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatCardModule, MatIconModule, MatProgressBarModule],
 })
 export class CwlViewerComponent implements OnInit, OnChanges, OnDestroy {
   @Input() selectedVersion: WorkflowVersion;

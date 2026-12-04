@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { OrganizationsService } from 'app/shared/openapi';
 import { Observable } from 'rxjs';
@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
 import { ExtendedModule } from '@ngbracket/ngx-layout/extended';
-import { NgStyle, NgFor, AsyncPipe, SlicePipe } from '@angular/common';
+import { NgStyle, AsyncPipe, SlicePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
@@ -20,7 +20,7 @@ import { FlexModule } from '@ngbracket/ngx-layout/flex';
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.scss'],
   providers: [FundingComponent],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FlexModule,
     MatButtonModule,
@@ -30,7 +30,6 @@ import { FlexModule } from '@ngbracket/ngx-layout/flex';
     MatTabsModule,
     MatCardModule,
     RouterLink,
-    NgFor,
     AsyncPipe,
     SlicePipe,
   ],

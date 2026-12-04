@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Base } from '../shared/base';
 import { ImageProviderService } from '../shared/image-provider.service';
 import { ProviderService } from '../shared/provider.service';
@@ -12,7 +12,7 @@ import { ExtendedWorkflow } from 'app/shared/models/ExtendedWorkflow';
 import { OrgLogoService } from '../shared/org-logo.service';
 import { EntryType } from '../shared/enum/entry-type';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Location, NgIf, NgClass, NgFor, NgTemplateOutlet, SlicePipe, DatePipe } from '@angular/common';
+import { Location, NgClass, NgTemplateOutlet, SlicePipe, DatePipe } from '@angular/common';
 import { Dockstore } from 'app/shared/dockstore.model';
 import { DescriptorLanguagePipe } from '../shared/entry/descriptor-language.pipe';
 import { BaseUrlPipe } from '../shared/entry/base-url.pipe';
@@ -38,12 +38,11 @@ import { FlexModule } from '@ngbracket/ngx-layout/flex';
   selector: 'app-starredentries',
   templateUrl: './starredentries.component.html',
   styleUrls: ['./starredentries.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FlexModule,
     MySidebarComponent,
     HeaderComponent,
-    NgIf,
     StargazersComponent,
     MatButtonModule,
     MatIconModule,
@@ -52,7 +51,6 @@ import { FlexModule } from '@ngbracket/ngx-layout/flex';
     NgClass,
     ExtendedModule,
     MatCardModule,
-    NgFor,
     NgTemplateOutlet,
     RouterLink,
     StarringComponent,

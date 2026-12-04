@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { StarEntry } from 'app/starring/StarEntry';
 import { takeUntil } from 'rxjs/operators';
 import { Base } from '../shared/base';
@@ -26,14 +26,13 @@ import { RouterLink } from '@angular/router';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-stargazers',
   templateUrl: './stargazers.component.html',
   styleUrls: ['./stargazers.component.css'],
-  standalone: true,
-  imports: [NgIf, MatCardModule, MatIconModule, FlexModule, NgFor, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatCardModule, MatIconModule, FlexModule, RouterLink],
 })
 export class StargazersComponent extends Base implements OnInit {
   starGazers: User[];

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Dockstore } from '../shared/dockstore.model';
 import { ActivatedRoute, Params, RouterLink } from '@angular/router';
 import { finalize, map, takeUntil } from 'rxjs/operators';
@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
-import { AsyncPipe, NgFor, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { EntryWizardQuery } from 'app/shared/state/entry-wizard.query';
 import { EntryWizardService } from 'app/shared/state/entry-wizard.service';
 import { Observable } from 'rxjs';
@@ -24,7 +24,7 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-dockstore-yml-generator',
   templateUrl: './dockstore-yml-generator.component.html',
   styleUrls: [],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FlexModule,
     MatCardModule,
@@ -35,9 +35,7 @@ import { FormsModule } from '@angular/forms';
     MatFormFieldModule,
     MatSelectModule,
     FormsModule,
-    NgIf,
     AsyncPipe,
-    NgFor,
     MatProgressBar,
     AlertComponent,
   ],

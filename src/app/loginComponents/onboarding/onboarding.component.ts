@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { combineLatest, Subject } from 'rxjs';
 import { distinctUntilChanged, takeUntil } from 'rxjs/operators';
 import { Dockstore } from '../../shared/dockstore.model';
@@ -13,7 +13,7 @@ import { AccountsExternalComponent } from '../accounts/external/accounts.compone
 import { MatButtonModule } from '@angular/material/button';
 import { ChangeUsernameComponent } from '../accounts/internal/change-username/change-username.component';
 import { MatStepperModule } from '@angular/material/stepper';
-import { NgIf } from '@angular/common';
+
 import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from '../../header/header.component';
 
@@ -21,11 +21,10 @@ import { HeaderComponent } from '../../header/header.component';
   selector: 'app-onboarding',
   templateUrl: './onboarding.component.html',
   styleUrls: ['./onboarding.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     HeaderComponent,
     MatIconModule,
-    NgIf,
     MatStepperModule,
     ChangeUsernameComponent,
     MatButtonModule,

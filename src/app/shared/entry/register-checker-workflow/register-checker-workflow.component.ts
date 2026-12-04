@@ -14,7 +14,7 @@
  *    limitations under the License.
  */
 import { HttpErrorResponse } from '@angular/common/http';
-import { AfterViewChecked, Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewChecked, Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm, FormsModule } from '@angular/forms';
 import { ExtendedDescriptorLanguageBean } from 'app/entry/extendedDescriptorLanguage';
 import { Observable } from 'rxjs';
@@ -34,7 +34,7 @@ import { RegisterCheckerWorkflowService } from './register-checker-workflow.serv
 import { MatButtonModule } from '@angular/material/button';
 import { MatOptionModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
-import { NgIf, NgFor, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -44,7 +44,7 @@ import { FlexModule } from '@ngbracket/ngx-layout';
 
 @Component({
   templateUrl: './register-checker-workflow.component.html',
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogModule,
     AlertComponent,
@@ -52,9 +52,7 @@ import { FlexModule } from '@ngbracket/ngx-layout';
     MatFormFieldModule,
     MatInputModule,
     MatTooltipModule,
-    NgIf,
     MatSelectModule,
-    NgFor,
     MatOptionModule,
     MatButtonModule,
     AsyncPipe,

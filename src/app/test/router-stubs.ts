@@ -18,7 +18,7 @@
 // export for convenience.
 export { ActivatedRoute, Router, RouterLink, RouterOutlet } from '@angular/router';
 
-import { Component, Directive, Injectable, Input } from '@angular/core';
+import { Component, Directive, Injectable, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationExtras } from '@angular/router';
 
 @Directive({
@@ -26,6 +26,7 @@ import { NavigationExtras } from '@angular/router';
   host: {
     '(click)': 'onClick()',
   },
+  standalone: false,
 })
 export class RouterLinkStubDirective {
   @Input('routerLink') linkParams: any;
@@ -36,7 +37,12 @@ export class RouterLinkStubDirective {
   }
 }
 
-@Component({ selector: 'router-outlet', template: '' })
+@Component({
+  selector: 'router-outlet',
+  template: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
+})
 export class RouterOutletStubComponent {}
 
 @Injectable()

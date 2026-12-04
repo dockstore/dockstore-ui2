@@ -1,20 +1,20 @@
 <!--
-  ~    Copyright 2017 OICR
-  ~
-  ~    Licensed under the Apache License, Version 2.0 (the "License");
-  ~    you may not use this file except in compliance with the License.
-  ~    You may obtain a copy of the License at
-  ~
-  ~        http://www.apache.org/licenses/LICENSE-2.0
-  ~
-  ~    Unless required by applicable law or agreed to in writing, software
-  ~    distributed under the License is distributed on an "AS IS" BASIS,
-  ~    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  ~    See the License for the specific language governing permissions and
-  ~    limitations under the License.
-  -->
+~    Copyright 2017 OICR
+~
+~    Licensed under the Apache License, Version 2.0 (the "License");
+~    you may not use this file except in compliance with the License.
+~    You may obtain a copy of the License at
+~
+~        http://www.apache.org/licenses/LICENSE-2.0
+~
+~    Unless required by applicable law or agreed to in writing, software
+~    distributed under the License is distributed on an "AS IS" BASIS,
+~    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+~    See the License for the specific language governing permissions and
+~    limitations under the License.
+-->
 
-<div class="p-3">
+<div class="p-3" data-cy="app-versions-workflow">
   <table
     aria-describedby="Version Information"
     mat-table
@@ -50,7 +50,8 @@
           fxLayoutAlign="start center"
           [ngClass]="{ 'ml-2': version.name === _selectedVersion.name }"
         >
-          <mat-chip-set *ngIf="defaultVersion === version.name">
+          @if (defaultVersion === version.name) {
+          <mat-chip-set>
             <a
               mat-chip
               class="workflow-background"
@@ -60,24 +61,27 @@
               ><span style="word-break: normal">Default</span></a
             >
           </mat-chip-set>
-          <fa-icon *ngIf="version.referenceType === 'BRANCH'" [icon]="faCodeBranch" aria-hidden="true" title="Branch"></fa-icon>
-          <fa-icon *ngIf="version.referenceType === 'TAG'" [icon]="faTag" aria-hidden="true" title="Tag"></fa-icon>
+          } @if (version.referenceType === 'BRANCH') {
+          <fa-icon [icon]="faCodeBranch" aria-hidden="true" title="Branch"></fa-icon>
+          } @if (version.referenceType === 'TAG') {
+          <fa-icon [icon]="faTag" aria-hidden="true" title="Tag"></fa-icon>
+          }
           <!-- The href is so that the cursor changes to pointer on hover while not actually going anymore when clicked -->
+          @if (_selectedVersion?.name !== version?.name) {
+          <a href="javascript:undefined" matTooltip="Click to select version" (click)="setVersion(version)" data-cy="versionName">{{
+            version?.name
+          }}</a>
+          } @if (_selectedVersion?.name === version?.name) {
+          <span>{{ version?.name }}</span>
+          }
           <a
-            href="javascript:undefined"
-            *ngIf="_selectedVersion?.name !== version?.name"
-            matTooltip="Click to select version"
-            (click)="setVersion(version)"
-            data-cy="versionName"
-            >{{ version?.name }}</a
+            target="_blank"
+            rel="noopener noreferrer"
+            [href]="version.commitID | commitUrl : $safeNavigationMigration(workflow?.providerUrl)"
           >
-          <span *ngIf="_selectedVersion?.name === version?.name">{{ version?.name }}</span>
-          <a target="_blank" rel="noopener noreferrer" [href]="version.commitID | commitUrl: workflow?.providerUrl">
-            <mat-icon
-              *ngIf="version.commitID && (version.commitID | commitUrl: workflow?.providerUrl)"
-              [matTooltip]="version.commitID ? 'Commit ID: ' + version.commitID : ''"
-              >open_in_new</mat-icon
-            ></a
+            @if (version.commitID && (version.commitID | commitUrl: $safeNavigationMigration(workflow?.providerUrl))) {
+            <mat-icon [matTooltip]="version.commitID ? 'Commit ID: ' + version.commitID : ''">open_in_new</mat-icon>
+            }</a
           >
         </span>
       </td>
@@ -98,8 +102,8 @@
       </th>
       <td mat-cell *matCellDef="let version">
         <!-- ISO 8601 format -->
-        <span matTooltip="{{ version.last_modified | date: 'yyyy-MM-dd HH:mm' }}">{{
-          version.last_modified | date: 'yyyy-MM-dd HH:mm'
+        <span matTooltip="{{ version.last_modified | date : 'yyyy-MM-dd HH:mm' }}">{{
+          version.last_modified | date : 'yyyy-MM-dd HH:mm'
         }}</span>
       </td>
     </ng-container>
@@ -118,7 +122,9 @@
       </th>
       <td mat-cell *matCellDef="let version">
         <span>{{
-          this.workflow.descriptorType | descriptorLanguage | descriptorLanguageVersions: version.versionMetadata?.descriptorTypeVersions
+          workflow.descriptorType
+            | descriptorLanguage
+            | descriptorLanguageVersions : $safeNavigationMigration(version.versionMetadata?.descriptorTypeVersions)
         }}</span>
       </td>
     </ng-container>
@@ -135,7 +141,9 @@
       </th>
       <td mat-cell *matCellDef="let version">
         <span>{{
-          workflow.descriptorType | descriptorLanguage | descriptorLanguageVersions: version.versionMetadata?.engineVersions:false
+          workflow.descriptorType
+            | descriptorLanguage
+            | descriptorLanguageVersions : $safeNavigationMigration(version.versionMetadata?.engineVersions) : false
         }}</span>
       </td>
     </ng-container>
@@ -151,7 +159,9 @@
         Valid
       </th>
       <td mat-cell *matCellDef="let version">
-        <mat-icon *ngIf="version.valid" data-cy="valid">check</mat-icon>
+        @if (version.valid) {
+        <mat-icon data-cy="valid">check</mat-icon>
+        }
       </td>
     </ng-container>
 
@@ -166,7 +176,9 @@
         Hidden
       </th>
       <td mat-cell *matCellDef="let version">
-        <mat-icon data-cy="hidden-column-check" *ngIf="version.hidden">check</mat-icon>
+        @if (version.hidden) {
+        <mat-icon data-cy="hidden-column-check">check</mat-icon>
+        }
       </td>
     </ng-container>
 
@@ -188,7 +200,9 @@
         >
       </th>
       <td mat-cell *matCellDef="let version">
-        <mat-icon data-cy="openData" *ngIf="version?.versionMetadata?.publicAccessibleTestParameterFile">check</mat-icon>
+        @if (version?.versionMetadata?.publicAccessibleTestParameterFile) {
+        <mat-icon data-cy="openData">check</mat-icon>
+        }
       </td>
     </ng-container>
 
@@ -198,7 +212,9 @@
         <a class="ds-green" [href]="verifiedLink" target="_blank" rel="noopener noreferrer"><mat-icon>info</mat-icon></a>
       </th>
       <td mat-cell *matCellDef="let version">
-        <mat-icon *ngIf="version?.verified">check</mat-icon>
+        @if (version?.verified) {
+        <mat-icon>check</mat-icon>
+        }
       </td>
     </ng-container>
 
@@ -216,16 +232,19 @@
         >
       </th>
       <td mat-cell *matCellDef="let version">
-        @let timeSeries = version?.metricsByPlatform?.['ALL']?.executionStatusCount?.count?.['ALL']?.monthlyExecutionCounts;
+        @let timeSeries =
+        $safeNavigationMigration(version?.metricsByPlatform?.['ALL']?.executionStatusCount?.count?.['ALL']?.monthlyExecutionCounts);
         <div class="ml-4">
+          @if (timeSeries && maxMonthlyExecutionCount !== undefined) {
           <app-thumbnail-time-series-graph
-            *ngIf="timeSeries && maxMonthlyExecutionCount !== undefined"
             [timeSeries]="timeSeries"
             [now]="now"
             [binCount]="numberOfMonthsToGraph"
             [maxValue]="maxMonthlyExecutionCount"
           ></app-thumbnail-time-series-graph>
-          <div *ngIf="!timeSeries" style="width: 55px; height: 30px" matTooltip="No metrics for this version."></div>
+          } @if (!timeSeries) {
+          <div style="width: 55px; height: 30px" matTooltip="No metrics for this version."></div>
+          }
         </div>
       </td>
     </ng-container>
@@ -241,12 +260,11 @@
         Snapshot
       </th>
       <td mat-cell *matCellDef="let version">
-        <mat-icon *ngIf="version.frozen" data-cy="dockstore-snapshot-locked" matTooltip="Version {{ version.name }} is a snapshot."
-          >lock</mat-icon
-        >
-        <mat-icon *ngIf="!version.frozen" data-cy="dockstore-snapshot-unlocked" matTooltip="Version {{ version.name }} is not a snapshot."
-          >lock_open</mat-icon
-        >
+        @if (version.frozen) {
+        <mat-icon data-cy="dockstore-snapshot-locked" matTooltip="Version {{ version.name }} is a snapshot.">lock</mat-icon>
+        } @if (!version.frozen) {
+        <mat-icon data-cy="dockstore-snapshot-unlocked" matTooltip="Version {{ version.name }} is not a snapshot.">lock_open</mat-icon>
+        }
       </td>
     </ng-container>
 
@@ -261,16 +279,17 @@
         DOI
       </th>
       <td mat-cell *matCellDef="let version">
-        <app-doi-badge
-          *ngIf="this.publicPage && version.dois[workflow.doiSelection]"
-          [doi]="version.dois[workflow.doiSelection]"
-          [displayDoi]="false"
-        ></app-doi-badge>
-        <span *ngIf="!this.publicPage" fxLayout="row" fxLayoutGap="0.5rem">
-          <span *ngFor="let doiEntry of version.dois | keyvalue: originalOrder">
+        @if (publicPage && version.dois[workflow.doiSelection]) {
+        <app-doi-badge [doi]="version.dois[workflow.doiSelection]" [displayDoi]="false"></app-doi-badge>
+        } @if (!publicPage) {
+        <span fxLayout="row" fxLayoutGap="0.5rem">
+          @for (doiEntry of version.dois | keyvalue: originalOrder; track doiEntry) {
+          <span>
             <app-doi-badge [doi]="doiEntry.value" [displayDoi]="false"></app-doi-badge>
           </span>
+          }
         </span>
+        }
       </td>
     </ng-container>
 
@@ -279,15 +298,15 @@
         scope="col"
         mat-header-cell
         *matHeaderCellDef
-        matTooltip="{{ this.publicPage ? 'View information about the version' : 'Actions to apply to the version' }}"
+        matTooltip="{{ publicPage ? 'View information about the version' : 'Actions to apply to the version' }}"
         matTooltipPosition="above"
       >
-        {{ this.publicPage ? 'Overview' : 'Actions' }}
+        {{ publicPage ? 'Overview' : 'Actions' }}
       </th>
       <td mat-cell *matCellDef="let version">
         <app-view-workflow
           [version]="version"
-          [workflowId]="this.workflowId"
+          [workflowId]="workflowId"
           [canRead]="canRead"
           [canWrite]="canWrite"
           [isOwner]="isOwner"

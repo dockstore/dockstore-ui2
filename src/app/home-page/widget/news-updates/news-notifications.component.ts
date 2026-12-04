@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { NotificationsService } from '../../../notifications/state/notifications.service';
 import { MatIconModule } from '@angular/material/icon';
@@ -6,15 +6,15 @@ import { MatButtonModule } from '@angular/material/button';
 import { MarkdownWrapperComponent } from '../../../shared/markdown-wrapper/markdown-wrapper.component';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { MatCardModule } from '@angular/material/card';
-import { NgFor, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { PublicNotification } from 'app/shared/openapi';
 
 @Component({
   selector: 'app-news-notifications',
   templateUrl: './news-notifications.component.html',
   styleUrls: ['./news-notifications.component.scss'],
-  standalone: true,
-  imports: [NgFor, MatCardModule, FlexModule, MarkdownWrapperComponent, MatButtonModule, MatIconModule, AsyncPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatCardModule, FlexModule, MarkdownWrapperComponent, MatButtonModule, MatIconModule, AsyncPipe],
 })
 export class NewsNotificationsComponent implements OnInit {
   public activeNotifications$: Observable<Array<PublicNotification>>;

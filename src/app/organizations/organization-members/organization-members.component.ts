@@ -13,10 +13,11 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ID } from '@datorama/akita';
 import { ConfirmationDialogService } from 'app/confirmation-dialog/confirmation-dialog.service';
+import { escapeHtml } from 'app/shared/helpers';
 import { Base } from 'app/shared/base';
 import { bootstrap4mediumModalSize } from 'app/shared/constants';
 import { Observable } from 'rxjs';
@@ -38,22 +39,20 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
-import { NgIf, NgFor, NgClass, AsyncPipe, TitleCasePipe } from '@angular/common';
+import { NgClass, AsyncPipe, TitleCasePipe } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
   selector: 'app-organization-members',
   templateUrl: './organization-members.component.html',
   styleUrls: ['./organization-members.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    NgIf,
     FlexModule,
     MatButtonModule,
     MatTooltipModule,
     MatIconModule,
     LoadingComponent,
-    NgFor,
     MatCardModule,
     RouterLink,
     NgClass,
@@ -123,8 +122,10 @@ export class OrganizationMembersComponent extends Base implements OnInit {
       username: organizationUser.user.username,
       role: organizationUser.role,
       title: 'Resend Invitation',
-      descriptionPrefix: `Resend an invitation to the user <strong>${organizationUser.user.username}</strong>
-          who rejected the invitation to the organization <strong>${organizationUser.organization.displayName}</strong>. You may optionally edit the role.`,
+      descriptionPrefix: `Resend an invitation to the user <strong>${escapeHtml(organizationUser.user.username)}</strong>
+          who rejected the invitation to the organization <strong>${escapeHtml(
+            organizationUser.organization.displayName
+          )}</strong>. You may optionally edit the role.`,
       confirmationButtonText: 'Resend Invitation',
     };
 
@@ -164,17 +165,19 @@ export class OrganizationMembersComponent extends Base implements OnInit {
   removeUserDialog(organizationUser: OrganizationUser) {
     const removeMemberDialogData = {
       title: 'Remove Member from Organization',
-      message: `Are you sure you want to <strong>remove</strong> the member <strong>${organizationUser.user.username}</strong>
-        from the organization <strong>${organizationUser.organization.displayName}</strong>?`,
+      message: `Are you sure you want to <strong>remove</strong> the member <strong>${escapeHtml(organizationUser.user.username)}</strong>
+        from the organization <strong>${escapeHtml(organizationUser.organization.displayName)}</strong>?`,
       cancelButtonText: 'Cancel',
       confirmationButtonText: 'Remove Member',
     };
     const deleteInvitationDialogData = {
       title: 'Delete Invitation',
-      message: `The member has a <strong>${organizationUser.status.toLowerCase()}</strong> invitation to the organization <strong>${
+      message: `The member has a <strong>${organizationUser.status.toLowerCase()}</strong> invitation to the organization <strong>${escapeHtml(
         organizationUser.organization.displayName
-      }</strong>.
-        Are you sure you want to <strong>delete</strong> the invitation to the member <strong>${organizationUser.user.username}</strong>?`,
+      )}</strong>.
+        Are you sure you want to <strong>delete</strong> the invitation to the member <strong>${escapeHtml(
+          organizationUser.user.username
+        )}</strong>?`,
       cancelButtonText: 'Cancel',
       confirmationButtonText: 'Delete Invitation',
     };

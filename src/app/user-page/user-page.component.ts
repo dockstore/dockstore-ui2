@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TokenSource } from '../shared/enum/token-source.enum';
 import { Profile, TokenUser, User } from '../shared/openapi';
 import { UsersService } from '../shared/openapi/api/users.service';
@@ -21,7 +21,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatLineModule } from '@angular/material/core';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, NgFor } from '@angular/common';
+
 import { MatIconModule } from '@angular/material/icon';
 import { ExtendedModule } from '@ngbracket/ngx-layout/extended';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
@@ -32,13 +32,12 @@ import { MatDividerModule } from '@angular/material/divider';
   selector: 'app-user-page',
   templateUrl: './user-page.component.html',
   styleUrls: ['./user-page.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     HeaderComponent,
     FlexModule,
     ExtendedModule,
     MatIconModule,
-    NgIf,
     MatCardModule,
     MatLineModule,
     MatBadgeModule,
@@ -46,7 +45,6 @@ import { MatDividerModule } from '@angular/material/divider';
     MatTooltipModule,
     MatTabsModule,
     RecentEventsComponent,
-    NgFor,
     MatDividerModule,
   ],
 })

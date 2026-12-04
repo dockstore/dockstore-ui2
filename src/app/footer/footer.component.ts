@@ -14,7 +14,7 @@
  *    limitations under the License.
  */
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntil } from 'rxjs/operators';
 
 import { ServiceInfoService } from '../service-info/service-info.service';
@@ -25,7 +25,7 @@ import { TRSService } from 'app/shared/openapi';
 import { FooterService } from './footer.service';
 import { versions } from './versions';
 import { GitTagPipe } from './git-tag.pipe';
-import { NgFor } from '@angular/common';
+
 import { MatIconModule } from '@angular/material/icon';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { SnackbarDirective } from '../shared/snackbar.directive';
@@ -37,8 +37,8 @@ import { FlexModule } from '@ngbracket/ngx-layout/flex';
   selector: 'app-footer',
   templateUrl: './footer.component.html',
   styleUrls: ['./footer.component.scss'],
-  standalone: true,
-  imports: [FlexModule, RouterLink, MatButtonModule, SnackbarDirective, ClipboardModule, MatIconModule, NgFor, GitTagPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FlexModule, RouterLink, MatButtonModule, SnackbarDirective, ClipboardModule, MatIconModule, GitTagPipe],
 })
 export class FooterComponent extends Base implements OnInit {
   domain: string;
@@ -99,7 +99,8 @@ export class FooterComponent extends Base implements OnInit {
               Dockstore.NEXTFLOW_PARSING_LAMBDA_VERSION,
               Dockstore.GALAXY_PARSING_PLUGIN_VERSION,
               Dockstore.CHECK_URL_LAMBDA_VERSION,
-              Dockstore.SUPPORT_VERSION
+              Dockstore.SUPPORT_VERSION,
+              Dockstore.MCP_VERSION
             );
           } else {
             throw new Error('Version undefined');

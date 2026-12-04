@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { BioWorkflow } from 'app/shared/openapi/model/bioWorkflow';
 import { Service } from 'app/shared/openapi/model/service';
 import { Notebook } from 'app/shared/openapi/model/notebook';
@@ -27,15 +27,15 @@ import { ToolTabService } from './tool-tab.service';
 import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { LoadingComponent } from '../../shared/loading/loading.component';
 
 @Component({
   selector: 'app-tool-tab',
   templateUrl: './tool-tab.component.html',
   styleUrls: ['./tool-tab.component.scss'],
-  standalone: true,
-  imports: [LoadingComponent, NgIf, MatCardModule, MatIconModule, MatTableModule, AsyncPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [LoadingComponent, MatCardModule, MatIconModule, MatTableModule, AsyncPipe],
 })
 export class ToolTabComponent extends EntryTab {
   workflow: BioWorkflow | Service | Notebook;

@@ -1,9 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { IconDefinition } from '@fortawesome/free-brands-svg-icons';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { MatIconModule } from '@angular/material/icon';
-import { NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
+
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { StepState } from '../step.state';
 
@@ -11,8 +11,8 @@ import { StepState } from '../step.state';
   selector: 'app-exporter-step',
   templateUrl: './exporter-step.component.html',
   styleUrls: ['./exporter-step.component.scss'],
-  standalone: true,
-  imports: [FlexModule, NgIf, MatIconModule, FontAwesomeModule, MatProgressSpinnerModule, NgSwitch, NgSwitchCase, NgSwitchDefault],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FlexModule, MatIconModule, FontAwesomeModule, MatProgressSpinnerModule],
 })
 export class ExporterStepComponent {
   @Input() stepState: StepState;

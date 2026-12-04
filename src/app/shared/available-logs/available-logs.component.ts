@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { ID } from '@datorama/akita';
 import { Observable } from 'rxjs';
@@ -15,7 +15,7 @@ import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
 import { VerifiedDisplayComponent } from '../entry/verified-display/verified-display.component';
-import { NgIf, AsyncPipe, DatePipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { LoadingComponent } from '../loading/loading.component';
 
@@ -28,12 +28,11 @@ interface VersionVerifiedInformation {
   selector: 'app-available-logs',
   templateUrl: './available-logs.component.html',
   styleUrls: ['./available-logs.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogModule,
     LoadingComponent,
     MatCardModule,
-    NgIf,
     VerifiedDisplayComponent,
     MatTableModule,
     MatButtonModule,

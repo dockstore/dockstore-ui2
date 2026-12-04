@@ -1,10 +1,11 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ConfirmationDialogData } from '../../confirmation-dialog/confirmation-dialog.component';
 import { ConfirmationDialogService } from '../../confirmation-dialog/confirmation-dialog.service';
 import { Base } from '../../shared/base';
+import { escapeHtml } from 'app/shared/helpers';
 import { bootstrap4mediumModalSize } from '../../shared/constants';
 import { Organization, OrganizationUser } from '../../shared/openapi';
 import { UserQuery } from '../../shared/user/user.query';
@@ -16,14 +17,14 @@ import { RouterLink } from '@angular/router';
 import { FlexModule } from '@ngbracket/ngx-layout/flex';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, NgFor, AsyncPipe, LowerCasePipe, DatePipe } from '@angular/common';
+import { AsyncPipe, LowerCasePipe, DatePipe } from '@angular/common';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
   selector: 'app-organization-request-confirm-dialog',
   templateUrl: 'organization-request-confirm-dialog.html',
-  standalone: true,
-  imports: [MatDialogModule, FlexModule, MatButtonModule, NgIf],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatDialogModule, FlexModule, MatButtonModule],
 })
 export class OrganizationRequestConfirmDialogComponent {
   constructor(
@@ -39,8 +40,8 @@ export class OrganizationRequestConfirmDialogComponent {
 @Component({
   selector: 'app-organization-invite-confirm-dialog',
   templateUrl: 'organization-invite-confirm-dialog.html',
-  standalone: true,
-  imports: [MatDialogModule, FlexModule, MatButtonModule, NgIf],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatDialogModule, FlexModule, MatButtonModule],
 })
 export class OrganizationInviteConfirmDialogComponent {
   constructor(public dialogRef: MatDialogRef<OrganizationInviteConfirmDialogComponent>, @Inject(MAT_DIALOG_DATA) public data: DialogData) {}
@@ -60,14 +61,12 @@ export interface DialogData {
   selector: 'app-requests',
   templateUrl: './requests.component.html',
   styleUrls: ['./requests.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatProgressBarModule,
-    NgIf,
     MatCardModule,
     MatIconModule,
     FlexModule,
-    NgFor,
     RouterLink,
     MatTooltipModule,
     MatButtonModule,
@@ -157,7 +156,7 @@ export class RequestsComponent extends Base implements OnInit {
     const confirmationDialogData: ConfirmationDialogData = {
       title: 'Delete Organization',
       message: `Are you sure you wish to delete this ${organizationStatus.toLowerCase()} organization?
-                All information associated with <b>${organizationName}</b> will be deleted.`,
+                All information associated with <b>${escapeHtml(organizationName)}</b> will be deleted.`,
       cancelButtonText: 'Cancel',
       confirmationButtonText: 'Delete',
     };

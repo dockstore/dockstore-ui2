@@ -13,7 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { Base } from 'app/shared/base';
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
 import { debounceTime, takeUntil } from 'rxjs/operators';
@@ -32,21 +32,19 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { NgIf, NgFor, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import DescriptorTypeEnum = Workflow.DescriptorTypeEnum;
 
 @Component({
   selector: 'app-container-launch',
   templateUrl: './launch.component.html',
   styleUrls: ['./launch.component.css'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    NgIf,
     MatCardModule,
     MatIconModule,
     MatFormFieldModule,
     MatSelectModule,
-    NgFor,
     MatOptionModule,
     FlexModule,
     MatTooltipModule,
