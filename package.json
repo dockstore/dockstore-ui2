@@ -6,7 +6,7 @@
     "webservice_version_prefix": "1.21.0",
     "webservice_version": "1.21.0",
     "//": "webservice_source selects where the webservice jar / openapi.yaml come from: release (artifactory release jar, GitHub-tagged openapi.yaml), snapshot (artifactory SNAPSHOT of webservice_version_prefix) or image (quay.io/dockstore/dockstore-webservice:<webservice_image_tag>, requires docker)",
-    "webservice_source": "image",
+    "webservice_source": "release",
     "webservice_image_tag": "1.21.0"
   },
   "scripts": {
