@@ -105,14 +105,14 @@ Run `ng g component component-name` to generate a new component. You can also us
 
 ## Build
 
-When building against artifactory, the build should use the latest SNAPSHOT. Set `use_snapshot` to `true` and set `webservice_version_prefix` to the desired SNAPSHOT prefix version. The `webservice_prefix_version` will be prefixed to `-SNAPSHOT` during the build. For example, if you want to use the `1.17.0-SNAPSHOT` artifacts on artifactory, set `webservice_version_prefix` to `1.17.0`. 
+When building against artifactory, the build should use the latest SNAPSHOT. Set `webservice_source` to `snapshot` and set `webservice_version_prefix` to the desired SNAPSHOT prefix version. The `webservice_prefix_version` will be prefixed to `-SNAPSHOT` during the build. For example, if you want to use the `1.17.0-SNAPSHOT` artifacts on artifactory, set `webservice_version_prefix` to `1.17.0`. 
 
 In this scenario, the package.json will look like the following:
 ```
  "config": {
     "webservice_version_prefix": "1.17.0",
     "webservice_version": "1.17.0-alpha.10",
-    "use_snapshot": true
+    "webservice_source": "snapshot"
  }
 ```
 
@@ -121,16 +121,24 @@ To build against a specific branch, edit the `webservice_version_prefix` like th
   "config": {
     "webservice_version_prefix": "1.17.0-<branch-name-where-slashes-are-subbed-with-hyphens>",
     "webservice_version": "1.17.0",
-    "use_snapshot": true
+    "webservice_source": "snapshot"
   },
 ```
 
-To build against a release version on artifactory, set `use_snapshot` to `false` and set the `webservice_version` to your desired version.
+To build against a release version on artifactory, set `webservice_source` to `release` and set the `webservice_version` to your desired version.
 ```
   "config": {
     "webservice_version_prefix": "1.17.0",
     "webservice_version": "1.17.0",
-    "use_snapshot": false
+    "webservice_source": "release"
+  },
+```
+
+To avoid artifactory entirely, set `webservice_source` to `image` to extract the webservice jar (and its bundled `openapi.yaml`) from the `quay.io/dockstore/dockstore-webservice` image whose tag is `webservice_image_tag`. This requires a running docker daemon.
+```
+  "config": {
+    "webservice_source": "image",
+    "webservice_image_tag": "1.21.0"
   },
 ```
 

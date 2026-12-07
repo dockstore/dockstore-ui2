@@ -50,9 +50,10 @@ Prettier (single quotes, printWidth 140) and `eslint --fix` run on staged files 
 
 ## Generated OpenAPI client
 
-`src/app/shared/openapi/` is **generated and gitignored** — never edit it by hand. `scripts/generate-openapi-script.sh` (run by `prebuild`) uses openapi-generator `typescript-angular` against the webservice's `openapi.yaml`, chosen by `package.json` `config`:
-- `use_snapshot: false` → fetches `openapi.yaml` from the dockstore/dockstore GitHub repo at tag `webservice_version`.
-- `use_snapshot: true` → downloads `dockstore-webservice-${webservice_version_prefix}-SNAPSHOT` from OICR Artifactory via Maven (the prefix can include a branch name with `/` replaced by `-`).
+`src/app/shared/openapi/` is **generated and gitignored** — never edit it by hand. `scripts/generate-openapi-script.sh` (run by `prebuild`) uses openapi-generator `typescript-angular` against the webservice's `openapi.yaml`, chosen by `package.json` `config.webservice_source` (also used by `scripts/run-webservice-script.sh` to get the webservice jar):
+- `release` (default) → fetches `openapi.yaml` from the dockstore/dockstore GitHub repo at tag `webservice_version`.
+- `snapshot` → downloads `dockstore-webservice-${webservice_version_prefix}-SNAPSHOT` from OICR Artifactory via Maven (the prefix can include a branch name with `/` replaced by `-`).
+- `image` → extracts the webservice jar (and its bundled `openapi.yaml`) from `quay.io/dockstore/dockstore-webservice:${webservice_image_tag}` using `scripts/extract-webservice-jar-from-image.sh`; needs a docker daemon, so it does not work in CircleCI's docker executors.
 - Override without editing the file: `npm pkg set config.webservice_version=...`.
 
 API services (`WorkflowsService`, `ContainersService`, `UsersService`, `MetadataService`, …) and models are imported from `app/shared/openapi` (or `shared/openapi`). If a backend field/endpoint is missing, the fix is usually bumping the webservice version and regenerating, not hand-writing types. Loose `dockstore-webservice-*.openapi.yaml` files in the repo root are download byproducts of snapshot builds.
