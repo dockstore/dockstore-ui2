@@ -306,6 +306,9 @@ export class SearchEntryTableComponent extends Base implements OnInit {
   }
 
   createToolTagCloud(toolQuery: string) {
+    if (!this.searchService.isOnSearchPage()) {
+      return;
+    }
     this.extendedGA4GHService.toolsIndexSearch(toolQuery).subscribe(
       (hits: any) => {
         let weight = 10;
