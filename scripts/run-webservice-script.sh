@@ -3,17 +3,28 @@ set -o errexit
 set -o pipefail
 set -o nounset
 set -o xtrace
-if [ "$npm_package_config_use_snapshot" = true ]
-then
+# Where to get the webservice jar from: release (artifactory release), snapshot (artifactory snapshot) or image (quay.io image)
+WEBSERVICE_SOURCE="${npm_package_config_webservice_source:-release}"
+case "$WEBSERVICE_SOURCE" in
+snapshot)
    # note that -DremoteRepositories=github-packages:https://maven.pkg.github.com/dockstore/dockstore also works with the right credentials, loaded as -s .github/snapshot-mvn-settings.xml
   ./mvnw dependency:get -DremoteRepositories="https://artifacts.oicr.on.ca/artifactory/collab-snapshot" -Dartifact="io.dockstore:dockstore-webservice:${npm_package_config_webservice_version_prefix}-SNAPSHOT" -Dtransitive=false --batch-mode -ntp
   ./mvnw dependency:copy  -Dartifact="io.dockstore:dockstore-webservice:${npm_package_config_webservice_version_prefix}-SNAPSHOT" -DoutputDirectory=. -Dmdep.useBaseVersion=true -batch-mode -ntp
 	JAR_PATH=dockstore-webservice-${npm_package_config_webservice_version_prefix}-SNAPSHOT.jar
 	mv "$JAR_PATH" dockstore-webservice.jar
-else
+	;;
+release)
 	JAR_PATH="https://artifacts.oicr.on.ca/artifactory/collab-release/io/dockstore/dockstore-webservice/${npm_package_config_webservice_version}/dockstore-webservice-${npm_package_config_webservice_version}.jar"
 	wget -O dockstore-webservice.jar --no-verbose --tries=10 ${JAR_PATH}
-fi
+	;;
+image)
+	"$(dirname "$0")/extract-webservice-jar-from-image.sh" "quay.io/dockstore/dockstore-webservice:${npm_package_config_webservice_image_tag:-${npm_package_config_webservice_version}}" dockstore-webservice.jar
+	;;
+*)
+	echo "Unknown config.webservice_source '$WEBSERVICE_SOURCE', expected one of: release, snapshot, image" >&2
+	exit 1
+	;;
+esac
 
 chmod u+x dockstore-webservice.jar
 psql -h localhost -c "create user dockstore with password 'dockstore' createdb;" -U postgres
