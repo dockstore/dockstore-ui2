@@ -120,7 +120,7 @@
     "karma-jasmine-html-reporter": "^1.7.0",
     "license-checker": "^25.0.1",
     "lint-staged": "^11.0.0",
-    "pa11y-ci": "^4.1.1",
+    "pa11y-ci": "^5.0.0",
     "prettier": "^2.3.1",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3",
