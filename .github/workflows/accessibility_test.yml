@@ -67,6 +67,12 @@ jobs:
         name: Install dependencies if cache miss
         run: npm ci
 
+      - name: Cache OpenAPI generator jar
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/dockstore-ui2
+          key: openapi-generator-${{ hashFiles('scripts/generate-openapi-script.sh') }}
+
       - name: Build
         run: NODE_OPTIONS="--max-old-space-size=1610" npm run build.prod
 

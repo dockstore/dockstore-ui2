@@ -11,7 +11,17 @@ BASE_PATH="https://raw.githubusercontent.com/dockstore/dockstore/$npm_package_co
 # BASE_PATH="../dockstore"
 
 
-wget --no-verbose https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/${GENERATOR_VERSION}/openapi-generator-cli-${GENERATOR_VERSION}.jar -O openapi-generator-cli.jar
+# The generator jar is cached outside the repo (keyed by version), and downloaded to a temp file first so an interrupted
+# download can't leave a truncated jar behind. Retries cover transient errors such as Maven Central's HTTP 429 rate limit.
+GENERATOR_JAR_DIR="${OPENAPI_GENERATOR_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/dockstore-ui2}"
+GENERATOR_JAR="${GENERATOR_JAR_DIR}/openapi-generator-cli-${GENERATOR_VERSION}.jar"
+if [ ! -s "${GENERATOR_JAR}" ]; then
+        mkdir -p "${GENERATOR_JAR_DIR}"
+        wget --no-verbose --timeout=30 --tries=5 --waitretry=15 --retry-connrefused --retry-on-http-error=429,500,502,503,504 \
+                "https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/${GENERATOR_VERSION}/openapi-generator-cli-${GENERATOR_VERSION}.jar" \
+                -O "${GENERATOR_JAR}.tmp"
+        mv "${GENERATOR_JAR}.tmp" "${GENERATOR_JAR}"
+fi
 rm -Rf src/app/shared/openapi
 
 # Where to get the openapi.yaml from: release (GitHub tag), snapshot (artifactory snapshot) or image (quay.io image)
@@ -35,16 +45,13 @@ image)
         OPENAPI_PATH="${EXTRACT_DIR}/openapi3/openapi.yaml"
         ;;
 *)
-        rm -f openapi-generator-cli.jar
         echo "Unknown config.webservice_source '$WEBSERVICE_SOURCE', expected one of: release, snapshot, image" >&2
         exit 1
         ;;
 esac
 
-java -jar openapi-generator-cli.jar generate -i "${OPENAPI_PATH}" -g typescript-angular -o src/app/shared/openapi -c swagger-config.json --skip-validate-spec
+java -jar "${GENERATOR_JAR}" generate -i "${OPENAPI_PATH}" -g typescript-angular -o src/app/shared/openapi -c swagger-config.json --skip-validate-spec
 
 for file in src/app/shared/openapi/*.ts src/app/shared/openapi/**/*.ts; do
  echo "//@ts-nocheck" | cat - $file >> tmpFile && mv tmpFile $file
 done
-
-rm openapi-generator-cli.jar
