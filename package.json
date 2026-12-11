@@ -105,11 +105,11 @@
     "@types/jquery": "^3.5.5",
     "@angular-eslint/builder": "^22.1.0",
     "@types/node": "^22.20.1",
-    "@typescript-eslint/eslint-plugin": "^8.67.0",
-    "@typescript-eslint/parser": "^8.67.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "angular-eslint": "^22.1.0",
     "cypress": "^16.1.1",
-    "eslint": "10.9.1",
+    "eslint": "10.16.0",
     "husky": "^7.0.0",
     "istanbul-lib-instrument": "^6.0.3",
     "jasmine-core": "^3.7.1",
@@ -124,7 +124,7 @@
     "prettier": "^2.3.1",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.68.0"
+    "typescript-eslint": "^8.75.0"
   },
   "overrides": {
     "@schematics/update": {
