@@ -172,6 +172,9 @@ export class SearchStubService {
   toolhit$ = observableOf([]);
   searchInfo$ = observableOf({});
   toSaveSearch$ = observableOf(false);
+  isOnSearchPage() {
+    return true;
+  }
   values$ = observableOf('');
   setSearchText(searchText: string) {}
   joinComma(searchTerm: string): string {

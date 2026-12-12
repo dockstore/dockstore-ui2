@@ -13,6 +13,7 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
+import { Location } from '@angular/common';
 import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { SortDirection } from '@angular/material/sort';
@@ -210,7 +211,8 @@ export class SearchService {
     private extendedGA4GHService: ExtendedGA4GHService,
     private alertService: AlertService,
     private searchAuthorsHtmlPipe: SearchAuthorsHtmlPipe,
-    private timeSeriesService: TimeSeriesService
+    private timeSeriesService: TimeSeriesService,
+    private location: Location
   ) {}
 
   static convertTabIndexToEntryType(index: number): 'tools' | 'workflows' | 'notebooks' | null {
@@ -419,7 +421,20 @@ export class SearchService {
     });
   }
 
+  /**
+   * Whether the browser is currently showing the search page. Checks the browser's URL rather than the router's,
+   * because they can disagree (for example, if a client ignores pushState), and the browser's URL is what becomes
+   * the referrer of a request. Use it to avoid sending _search requests from anywhere but the search page.
+   */
+  isOnSearchPage(): boolean {
+    const path = this.location.path().split(/[?#]/)[0];
+    return path === '/search' || path.startsWith('/search/');
+  }
+
   suggestSearchTerm(searchText: string) {
+    if (!this.isOnSearchPage()) {
+      return;
+    }
     const body = {
       suggest: {
         do_you_mean: {
