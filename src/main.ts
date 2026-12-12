@@ -1,6 +1,6 @@
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { HTTP_INTERCEPTORS, HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
-import { APP_INITIALIZER, enableProdMode, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
+import { APP_INITIALIZER, enableProdMode, ErrorHandler, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -21,6 +21,7 @@ import { shareIcons } from 'ngx-sharebuttons/icons';
 import { getApiConfig, initializerFactory, myCustomSnackbarDefaults, myCustomTooltipDefaults } from './app/app.module';
 import { CLIENT_ROUTER_PROVIDERS, routing } from './app/app.routing';
 import { ConfigurationService } from './app/configuration.service';
+import { RecordingErrorHandler } from './app/shared/loop-report.service';
 import { EmailService } from './app/container/email.service';
 import { InfoTabService as ContainerInfoTabService } from './app/container/info-tab/info-tab.service';
 import { ToolLaunchService } from './app/container/launch/tool-launch.service';
@@ -191,6 +192,7 @@ bootstrapApplication(AppComponent, {
     { provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: myCustomSnackbarDefaults },
     { provide: HTTP_INTERCEPTORS, useClass: WorkflowVersionsInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: CustomHeaderInterceptor, multi: true },
+    { provide: ErrorHandler, useClass: RecordingErrorHandler },
     {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
       useValue: {
