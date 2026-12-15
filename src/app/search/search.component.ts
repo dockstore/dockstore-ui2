@@ -591,6 +591,9 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   updateSideBar(value: string) {
+    if (!this.searchService.isOnSearchPage()) {
+      return;
+    }
     this.alertService.start('Updating side bar');
     this.extendedGA4GHService.toolsIndexSearch(value).subscribe(
       (hits: any) => {
@@ -611,6 +614,9 @@ export class SearchComponent implements OnInit, OnDestroy {
    * @memberof SearchComponent
    */
   updateResultsTable(value: string) {
+    if (!this.searchService.isOnSearchPage()) {
+      return;
+    }
     this.alertService.start('Performing search request');
     this.isLoading = true;
     this.extendedGA4GHService
@@ -669,6 +675,9 @@ export class SearchComponent implements OnInit, OnDestroy {
    */
 
   doAutoComplete(searchText: string) {
+    if (!this.searchService.isOnSearchPage()) {
+      return;
+    }
     const pattern = searchText + '.*';
     const body = {
       size: 0,
