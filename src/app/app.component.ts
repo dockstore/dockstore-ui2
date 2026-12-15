@@ -12,6 +12,7 @@ import { SitewideNotificationsComponent } from './notifications/sitewide-notific
 import { AlertService } from './shared/alert/state/alert.service';
 import { currentPrivacyPolicyVersion, currentTOSVersion } from './shared/constants';
 import { Dockstore } from './shared/dockstore.model';
+import { LoopReportService } from './shared/loop-report.service';
 import { User } from './shared/openapi/model/user';
 import { TrackLoginService } from './shared/track-login.service';
 import { UserQuery } from './shared/user/user.query';
@@ -52,7 +53,9 @@ export class AppComponent implements OnInit, OnDestroy {
     private trackLoginService: TrackLoginService,
     private tosBannerQuery: TosBannerQuery,
     private tosBannerService: TosBannerService,
-    private userQuery: UserQuery
+    private userQuery: UserQuery,
+    // Injected so that it is created at startup and records router events from the beginning.
+    _loopReportService: LoopReportService
   ) {
     this.injectGoogleTagManagerScript();
   }

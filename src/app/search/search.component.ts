@@ -35,6 +35,7 @@ import { SearchResponse } from 'elasticsearch';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged, finalize, takeUntil } from 'rxjs/operators';
 import { AlertService } from '../shared/alert/state/alert.service';
+import { LoopReportService } from '../shared/loop-report.service';
 import { AdvancedSearchObject, initialAdvancedSearchObject } from '../shared/models/AdvancedSearchObject';
 import { CategorySort } from '../shared/models/CategorySort';
 import { SubBucket } from '../shared/models/SubBucket';
@@ -224,8 +225,10 @@ export class SearchComponent implements OnInit, OnDestroy {
     private extendedGA4GHService: ExtendedGA4GHService,
     private alertService: AlertService,
     private location: Location,
-    private router: Router
+    private router: Router,
+    loopReportService: LoopReportService
   ) {
+    loopReportService.searchPageCreated();
     this.shortUrl$ = this.searchQuery.shortUrl$;
     this.filterKeys$ = this.searchQuery.filterKeys$;
     this.suggestTerm$ = this.searchQuery.suggestTerm$;
